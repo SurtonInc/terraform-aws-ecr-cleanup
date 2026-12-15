@@ -8,6 +8,9 @@
 
 ### Fixed
 
+- Set the Lambda ZIP file mode to `0660` across checkouts. Packages built with a
+  different mode may show a one-time hash change. Source edits still trigger updates.
+
 - Compress explicit image pins to fit larger deployments within Lambda's
   environment-variable limit; existing plaintext pin configurations remain valid.
 

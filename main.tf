@@ -7,10 +7,12 @@ data "aws_partition" "current" {}
 data "aws_region" "current" {}
 data "aws_caller_identity" "current" {}
 data "archive_file" "lambda_zip" {
-  type        = "zip"
-  source_dir  = "${path.module}/lambda"
-  output_path = local.lambda_zip_filename
-  excludes    = ["__pycache__", "__pycache__/*", "*.pyc"]
+  type       = "zip"
+  source_dir = "${path.module}/lambda"
+  # Keep the ZIP hash independent of the checkout's umask.
+  output_file_mode = "0660"
+  output_path      = local.lambda_zip_filename
+  excludes         = ["__pycache__", "__pycache__/*", "*.pyc"]
 }
 resource "aws_iam_role" "lambda_role" {
   name = "${local.lambda_function_name}-role"

@@ -13,6 +13,17 @@ variables {
   repository_names = ["example-api"]
   protected_images = ["123456789012.dkr.ecr.us-west-2.amazonaws.com/example-api@sha256:fixture"]
 }
+run "stable_lambda_package" {
+  command = plan
+  assert {
+    condition = (
+      data.archive_file.lambda_zip.output_file_mode == "0660" &&
+      aws_lambda_function.ecr_cleanup.source_code_hash == data.archive_file.lambda_zip.output_base64sha256
+    )
+    error_message = "Use a fixed ZIP mode and track changes to the packaged Lambda code."
+  }
+}
+
 run "dry_run_has_no_delete_permission" {
   command = apply
   assert {
